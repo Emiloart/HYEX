@@ -31,6 +31,7 @@ This document separates current product decisions from implementation choices th
 - How will users authorize order funding and escrow release?
 - What happens when an order expires, is cancelled, partially filled, or disputed?
 - What confirmation/finality threshold is required before a trade is considered settled?
+- Is seller credit finality-first, or will HYEX explicitly support risk-backed provisional credit to reduce perceived settlement latency?
 - How will chain fees, failed transactions, congestion, and reorgs be handled?
 - Which wallet actions are signed by the user, and which are executed by HYEX infrastructure?
 
