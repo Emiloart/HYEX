@@ -142,6 +142,21 @@ When both legs are verified:
 
 Only the settlement domain may emit the authoritative trade-completed event.
 
+
+## 5A. Product latency versus asset finality
+
+The phrase "instant settlement" needs an explicit service-level definition. Seller-independent automation removes the need to wait for a human seller, but it does not remove chain inclusion, finality, or partner-processing time.
+
+The conservative protocol above makes the seller's fiat credit final after asset delivery satisfies the configured finality policy. The trade may therefore remain in a pending state while the chain confirms the transfer.
+
+If the product requires the seller to receive immediately spendable fiat before full chain finality, that is a different risk model. It would require a deliberately approved provisional-credit mechanism, loss allocation rules, exposure limits, and a recovery/insurance or liquidity policy for reorgs and failed delivery. It must not be introduced as a UI shortcut or by treating an unconfirmed transaction as final.
+
+The product and engineering teams must choose and document one of these policies for each supported chain:
+- **Finality-first:** seller's fiat becomes spendable only after the configured asset-finality threshold. Safer, but settlement latency follows the chain.
+- **Risk-backed provisional credit:** seller may receive a limited, initially provisional balance after an earlier chain milestone. The provisional amount must not be represented as unconditionally settled, and the system must define who bears loss if the asset transfer is later reversed or invalidated.
+
+The selected policy must be disclosed in the trade status model and reflected in the seller's available versus pending balance.
+
 ## 6. Failure and recovery rules
 
 | Failure point | Required behavior |
