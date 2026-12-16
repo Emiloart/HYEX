@@ -8,7 +8,9 @@ The product is designed to let users trade directly through marketplace orders w
 
 - [Product model](docs/PRODUCT-MODEL.md) — users, wallets, orders, eligibility, trade lifecycle, referrals, and XP.
 - [Settlement and fiat ledger](docs/SETTLEMENT-AND-FIAT-LEDGER.md) — fiat custody model, internal ledger, deposits, withdrawals, and settlement invariants.
-- [Architecture decisions and open questions](docs/ARCHITECTURE-DECISIONS.md) — decisions already established, constraints, and items that must be resolved before implementation.
+- [Technical architecture](docs/TECHNICAL-ARCHITECTURE.md) — system boundaries, data ownership, consistency, security, and deployment shape.
+- [Trade settlement protocol](docs/TRADE-SETTLEMENT-PROTOCOL.md) — settlement state machine, fiat reservation, escrow release, finalization, and recovery.
+- [Architecture decisions and open questions](docs/ARCHITECTURE-DECISIONS.md) — decisions already established, architectural constraints, and items that must be resolved before implementation.
 
 ## Foundational product principles
 
