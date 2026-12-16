@@ -68,6 +68,7 @@ This document separates current product decisions from implementation choices th
 
 ### Technical architecture
 
+- Which parts of the proposed modular-backend reference architecture should be adopted, and when should modules become separate services?
 - What are the approved frontend, mobile, backend, ledger, database, messaging, workflow, and infrastructure technologies?
 - What is the first production chain and wallet-connectivity standard?
 - What are the deployment, key-management, disaster-recovery, and data-residency requirements?
@@ -93,7 +94,16 @@ Potential technologies previously discussed include Rust for critical services, 
 
 These are candidates only. They must be evaluated against the final custody model, chain requirements, settlement protocol, operational capacity, cost, and security model before becoming binding decisions.
 
-## 5. Change control
+## 5. Current technical proposals
+
+The following documents now define a proposed design for review:
+
+- [Technical architecture](TECHNICAL-ARCHITECTURE.md): logical system boundaries, trust model, data ownership, consistency, deployment shape, and security controls.
+- [Trade settlement protocol](TRADE-SETTLEMENT-PROTOCOL.md): trade state machine, order and fiat reservations, escrow release, asset verification, fiat finalization, failure recovery, and acceptance tests.
+
+The proposed workflow reserves buyer fiat before requesting escrow release, verifies asset delivery at the configured chain/custodian finality threshold, and then commits buyer debit and seller credit in one balanced ledger posting. This is a recoverable cross-system protocol, not a claim of technical atomicity across a blockchain and database.
+
+## 6. Change control
 
 When a decision is made:
 
